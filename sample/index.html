@@ -1,0 +1,88 @@
+<!doctype html>
+
+<html lang="en">
+	<head>
+		<title>Map Demo</title>
+		
+		<meta charset="utf-8">
+		
+		<script async src="https://cdn.attractions.io/frameworks/maplayr-web/v0.2/maplayr.js"></script>
+		
+		<style>
+			#map {
+				position: fixed;
+				left: 0;
+				top: 0;
+				width: 100%;
+				height: 100%;
+			}
+			
+			.annotation {
+				padding: 2px 8px;
+				border-radius: 8px;
+				box-shadow: 0 2px 4px rgb(0 0 0 / 0.5);
+				background-color: rgb(43 96 166);
+				font-family: sans-serif;
+				color: white;
+				cursor: pointer;
+			}
+		</style>
+		
+		<script>
+			addEventListener("load", async () => {
+				// Map View
+				
+				const map = await maplayr.Map.managed("df98bfa3-156c-49cb-9f94-1b9ec52a08c4");
+				
+				const container = document.getElementById("map");
+				const mapView = map.attach(container);
+				
+				// Annotations
+				
+				const layer = new maplayr.AnnotationLayer();
+				mapView.addLayer(layer);
+				
+				const pointsOfInterest = [{
+					name: "Shipwreck Restaurant",
+					location: new maplayr.Coordinates(36.69427, -6.41905)
+				},
+				{
+					name: "Mystical Waters",
+					location: new maplayr.Coordinates(36.69035, -6.40912)
+				},
+				{
+					name: "Underwater Kingdom",
+					location: new maplayr.Coordinates(36.69878, -6.41632)
+				}];
+				
+				for (const poi of pointsOfInterest) {
+					const annotation = new maplayr.Annotation({
+						position: poi.location,
+						node() {
+							const container = document.createElement("div");
+							container.className = "annotation";
+							container.textContent = poi.name;
+							
+							return container;
+						}
+					});
+					
+					layer.add(annotation);
+					
+					annotation.addEventListener("click", () => {
+						mapView.moveCamera({
+							position: poi.location,
+							span: 10,
+							heading: 360 * Math.random(),
+							animated: true
+						});
+					});
+				}
+			});
+		</script>
+	</head>
+	
+	<body>
+		<div id="map"></div>
+	</body>
+</html>
