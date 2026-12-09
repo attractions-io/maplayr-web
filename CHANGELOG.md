@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.4] - 2026-12-09
+
+- No changes to the SDK.
+
 ## [0.4.3] - 2026-12-08
 
 - No changes to the SDK. The public repo gains a README and a sample page.
