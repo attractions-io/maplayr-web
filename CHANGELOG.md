@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.5] - 2026-12-10
+
+- No changes to the SDK.
+
 ## [0.4.4] - 2026-12-09
 
 - No changes to the SDK.
