@@ -17,7 +17,7 @@
 
 ### Installation
 
-Add MapLayr to your website by including a `<script>` tag that links to one of the builds hosted on our CDN. You can choose between an ES module (`.mjs`) or a global script (`.js`). For more details, see the [Getting Started](https://attractions-io.github.io/maplayr-web/documents/Getting_Started.html) guide in the documentation.
+Add MapLayr to your website by including a `<script>` tag that links to one of the builds hosted on our CDN. You can choose between an ES module (`.mjs`) or a global script (`.js`), and each has TypeScript types. For more details, see the [Getting Started](https://attractions-io.github.io/maplayr-web/documents/Getting_Started.html) guide in the documentation.
 
 ### Documentation
 
